@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preview</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="static/style.css"> <!-- sesuaikan path ke style.css -->
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-logo"><i class="bi bi-shop"></i></div>
+    <div class="brand-teks">DW Minimarket<span>Jabodetabek</span></div>
+  </div>
+  <nav class="menu">
+    <div class="menu-label">Menu Utama</div>
+    <a href="#" class="aktif"><i class="bi bi-house-door"></i> Dashboard &amp; ETL</a>
+    <div class="menu-label">Analisis OLAP</div>
+    <a href="#"><i class="bi bi-layers"></i> Roll-up</a>
+    <a href="#"><i class="bi bi-diagram-3"></i> Drill-down</a>
+    <a href="#"><i class="bi bi-pie-chart"></i> Slice</a>
+    <a href="#"><i class="bi bi-table"></i> Pivot</a>
+    <div class="menu-label">Data</div>
+    <a href="#"><i class="bi bi-clock-history"></i> Log ETL</a>
+  </nav>
+  <div class="sidebar-foot">
+    <div class="avatar">K4</div>
+    <div class="info"><b>Kelompok 4</b><span>fact_penjualan: 50.000 baris</span></div>
+  </div>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="halaman">
+  <header class="topbar">
+    <button class="burger" id="burger"><i class="bi bi-list"></i></button>
+    <div class="topbar-judul"><div class="t">Beranda</div><div class="d" id="tanggal"></div></div>
+    <div class="status"><span class="dot"></span>Sistem aktif</div>
+  </header>
+  <main>
+    <h1>Penjualan Minimarket Jabodetabek</h1>
+    <div class="grid g4" style="margin:18px 0">
+      <div class="kpi"><div class="lbl">Total nilai penjualan</div><div class="val">Rp 9.800.000.000</div><div class="sub">01-01-2025 s.d. 30-12-2025</div></div>
+      <div class="kpi"><div class="lbl">Baris fakta</div><div class="val">50.000</div></div>
+      <div class="kpi"><div class="lbl">Unit terjual</div><div class="val">120.000</div></div>
+      <div class="kpi"><div class="lbl">Isi dimensi</div><div class="val">20 · 100 · 365</div></div>
+    </div>
+    <div class="panel">
+      <h2>Contoh tabel</h2>
+      <table>
+        <tr><th>#</th><th>Nama</th><th class="n">Nilai</th></tr>
+        <tr><td>1</td><td><b>Minuman</b></td><td class="n"><span class="badge ok">Rp 3.000.000</span></td></tr>
+        <tr><td>2</td><td><b>Makanan</b></td><td class="n"><span class="badge ok">Rp 2.500.000</span></td></tr>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script>
+  document.getElementById('tanggal').textContent =
+    new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const sb=document.getElementById('sidebar'),bd=document.getElementById('backdrop');
+  const t=()=>{sb.classList.toggle('buka');bd.classList.toggle('buka')};
+  document.getElementById('burger').onclick=t; bd.onclick=t;
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Log ETL{% endblock %}
+{% block content %}
+<h1>Log ETL</h1>
+
+<div class="panel">
+  <h2>Riwayat eksekusi (etl_run)</h2>
+  <div class="scroll"><table>
+    <tr><th>#</th><th>Mulai</th><th>Mode</th><th>Status</th><th class="n">File</th><th class="n">Dibaca</th>
+      <th class="n">Baru</th><th class="n">Duplikat</th><th class="n">Ditolak</th><th class="n">Fakta sebelum → sesudah</th><th>Pesan</th></tr>
+    {% for r in runs %}
+    <tr><td>{{ r.id_run }}</td><td>{{ r.mulai.strftime('%d-%m %H:%M:%S') }}</td><td>{{ r.mode }}</td>
+      <td><span class="badge {{ 'ok' if r.status == 'SUKSES' else ('gagal' if r.status == 'GAGAL' else 'abu') }}">{{ r.status }}</span></td>
+      <td class="n">{{ r.jumlah_file|angka }}</td><td class="n">{{ r.baris_dibaca|angka }}</td>
+      <td class="n">{{ r.baris_baru|angka }}</td><td class="n">{{ r.baris_duplikat|angka }}</td><td class="n">{{ r.baris_ditolak|angka }}</td>
+      <td class="n">{{ r.fakta_sebelum|angka }} → {{ r.fakta_sesudah|angka }}</td><td class="muted">{{ r.pesan or '' }}</td></tr>
+    {% else %}<tr><td colspan="11" class="kosong">Belum pernah ada ETL.</td></tr>{% endfor %}
+  </table></div>
+</div>
+
+<div class="grid g2">
+  <div class="panel">
+    <h2>Log per file (60 terakhir)</h2>
+    <div class="scroll"><table>
+      <tr><th>Run</th><th>File</th><th class="n">Dibaca</th><th class="n">Baru</th><th class="n">Dup</th><th class="n">Tolak</th></tr>
+      {% for f in files %}
+      <tr><td>{{ f.id_run }}</td><td>{{ f.nama_file }}</td><td class="n">{{ f.baris_dibaca }}</td><td class="n">{{ f.baris_baru }}</td>
+        <td class="n">{{ f.baris_duplikat }}</td><td class="n">{{ f.baris_ditolak }}</td></tr>
+      {% endfor %}
+    </table></div>
+  </div>
+  <div class="panel">
+    <h2>Baris ditolak validasi (etl_reject)</h2>
+    <div class="scroll"><table>
+      <tr><th>Run</th><th>File</th><th>id_transaksi</th><th>Toko</th><th>SKU</th><th class="n">Qty</th><th>Alasan</th></tr>
+      {% for x in rejects %}
+      <tr><td>{{ x.id_run }}</td><td>{{ x.nama_file }}</td><td>{{ x.id_transaksi }}</td><td>{{ x.id_toko }}</td><td>{{ x.sku }}</td>
+        <td class="n">{{ x.qty }}</td><td><span class="badge gagal">{{ x.alasan }}</span></td></tr>
+      {% else %}<tr><td colspan="7" class="kosong">Belum ada baris yang ditolak.</td></tr>{% endfor %}
+    </table></div>
+  </div>
+</div>
+{% endblock %}

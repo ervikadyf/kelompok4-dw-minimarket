@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Beranda{% endblock %}
+{% block content %}
+
+<div class="panel">
+  <h2>Panel ETL (CSV → Data Warehouse)</h2>
+  <div class="tombol">
+    <form class="inline" method="post" action="{{ url_for('etl_jalankan') }}">
+      <input type="hidden" name="mode" value="baru">
+      <button class="btn">▶ Jalankan ETL</button>
+    </form>
+    <form class="inline" method="post" action="{{ url_for('etl_jalankan') }}">
+      <input type="hidden" name="mode" value="ulang_semua">
+      <button class="btn sec" title="Memproses ulang SEMUA file di incoming untuk membuktikan data tidak berlipat">⟳ Jalankan ulang semua file (uji idempoten)</button>
+    </form>
+    <form class="inline" method="post" action="{{ url_for('etl_berikutnya') }}">
+      <button class="btn sec" {{ 'disabled' if not antrian }}>＋ Muat CSV hari berikutnya{% if antrian %} ({{ antrian[0] }}){% endif %}</button>
+    </form>
+    <form class="inline" method="post" action="{{ url_for('etl_reset') }}"
+          onsubmit="return confirm('Kosongkan seluruh isi data warehouse untuk latihan demo?')">
+      <button class="btn warn kecil">Reset DW (latihan demo)</button>
+    </form>
+  </div>
+  {% if run %}
+  <div style="margin-top:14px">
+    <b>ETL terakhir #{{ run.id_run }}</b>
+    <span class="badge {{ 'ok' if run.status == 'SUKSES' else ('gagal' if run.status == 'GAGAL' else 'abu') }}">{{ run.status }}</span>
+    <span class="muted">mode {{ run.mode }} · {{ run.mulai.strftime('%d-%m-%Y %H:%M:%S') }}</span>
+    <div class="grid g4" style="margin-top:10px">
+      <div class="kpi"><div class="lbl">File diproses</div><div class="val">{{ run.jumlah_file|angka }}</div></div>
+      <div class="kpi"><div class="lbl">Baris baru masuk</div><div class="val">{{ run.baris_baru|angka }}</div>
+        <div class="sub">dari {{ run.baris_dibaca|angka }} baris dibaca</div></div>
+      <div class="kpi"><div class="lbl">Duplikat dilewati</div><div class="val">{{ run.baris_duplikat|angka }}</div>
+        <div class="sub">{{ run.baris_ditolak|angka }} baris ditolak validasi</div></div>
+      <div class="kpi"><div class="lbl">Baris fakta</div>
+        <div class="val">{{ run.fakta_sebelum|angka }} → {{ run.fakta_sesudah|angka }}</div></div>
+    </div>
+    {% if run.pesan %}<p class="muted" style="margin:8px 0 0">{{ run.pesan }}</p>{% endif %}
+  </div>
+  {% endif %}
+</div>
+
+{% if r.baris == 0 %}
+<div class="panel kosong">Data warehouse masih kosong. Tekan <b>Jalankan ETL</b> untuk memuat file CSV.</div>
+{% else %}
+<div class="grid g4" style="margin-bottom:18px">
+  <div class="kpi"><div class="lbl">Total nilai penjualan</div><div class="val">{{ r.nilai|rp }}</div>
+    <div class="sub">{{ r.dari.strftime('%d-%m-%Y') }} s.d. {{ r.sampai.strftime('%d-%m-%Y') }}</div></div>
+  <div class="kpi"><div class="lbl">Baris fakta (detail)</div><div class="val">{{ r.baris|angka }}</div>
+    <div class="sub">{{ r.transaksi|angka }} transaksi</div></div>
+  <div class="kpi"><div class="lbl">Unit terjual (qty)</div><div class="val">{{ r.qty|angka }}</div></div>
+  <div class="kpi"><div class="lbl">Isi dimensi</div><div class="val">{{ dim.toko }} · {{ dim.produk }} · {{ dim.waktu }}</div>
+    <div class="sub">toko · produk · tanggal</div></div>
+</div>
+
+<div class="grid g2">
+  <div class="panel">
+    <h2>Tren nilai penjualan per bulan</h2>
+    <div class="kolom-chart">
+      {% for t in tren %}
+      <div class="k" title="{{ t.tahun }}-{{ '%02d'|format(t.bulan) }}: {{ t.nilai|rp }}">
+        <div class="v">{{ '%.0f'|format(t.nilai / 1000000) }} jt</div>
+        <div class="b {{ 'baru' if t.tahun > 2025 }}" style="height: {{ (t.nilai / maks * 100)|round(1) }}%"></div>
+        <div class="t">{{ bulan[t.bulan] }}{% if t.bulan == 1 %} '{{ t.tahun % 100 }}{% endif %}</div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="muted" style="margin:8px 0 0">Batang oranye = data dari file "hari berikutnya" (2026).</p>
+  </div>
+  <div class="panel">
+    <h2>10 tanggal terakhir di DW</h2>
+    <table>
+      <tr><th>Tanggal</th><th class="n">Baris</th><th class="n">Nilai</th></tr>
+      {% for h in harian %}
+      <tr><td>{{ h.tanggal.strftime('%a, %d-%m-%Y') }}</td><td class="n">{{ h.baris|angka }}</td><td class="n">{{ h.nilai|rp }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endif %}
+
+{% if file_terakhir %}
+<div class="panel">
+  <h2>File pada ETL terakhir {% if run.jumlah_file > 15 %}<span class="muted">(15 dari {{ run.jumlah_file }} file)</span>{% endif %}</h2>
+  <table>
+    <tr><th>File</th><th>Checksum MD5</th><th class="n">Dibaca</th><th class="n">Baru</th><th class="n">Duplikat</th><th class="n">Ditolak</th></tr>
+    {% for f in file_terakhir %}
+    <tr><td>{{ f.nama_file }}</td><td class="muted"><code>{{ f.checksum_md5[:12] }}…</code></td>
+      <td class="n">{{ f.baris_dibaca }}</td><td class="n">{{ f.baris_baru }}</td>
+      <td class="n">{{ f.baris_duplikat }}</td><td class="n">{{ f.baris_ditolak }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

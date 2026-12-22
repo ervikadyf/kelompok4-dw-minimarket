@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Slice{% endblock %}
+{% block content %}
+<h1>Slice: satu kuartal</h1>
+
+<div class="panel">
+  <form class="filter" method="get">
+    <div><label>Tahun</label>
+      <select name="tahun" onchange="this.form.submit()">
+        {% for t in tahun_list %}<option {{ 'selected' if t == tahun }}>{{ t }}</option>{% endfor %}
+      </select></div>
+    <div><label>Kuartal</label>
+      <select name="kuartal" onchange="this.form.submit()">
+        {% for q in [1,2,3,4] %}<option value="{{ q }}" {{ 'selected' if q == kuartal }}>Kuartal {{ q }}</option>{% endfor %}
+      </select></div>
+    <div><label>Wilayah (opsional, dice)</label>
+      <select name="wilayah" onchange="this.form.submit()">
+        <option value="">Semua wilayah</option>
+        {% for w in wilayah_list %}<option {{ 'selected' if w == wilayah }}>{{ w }}</option>{% endfor %}
+      </select></div>
+    <noscript><button class="btn">Terapkan</button></noscript>
+  </form>
+
+  {% if not per_kategori %}
+    <div class="kosong">Tidak ada data untuk Kuartal {{ kuartal }} {{ tahun }}{% if wilayah %} di {{ wilayah }}{% endif %}.</div>
+  {% else %}
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="kpi"><div class="lbl">Nilai Q{{ kuartal }} {{ tahun }}{% if wilayah %} · {{ wilayah }}{% endif %}</div>
+      <div class="val">{{ total|rp }}</div>
+      <div class="sub">{{ (total / total_tahun * 100)|persen if total_tahun else '-' }} dari total tahun {{ tahun }}</div></div>
+    <div class="kpi"><div class="lbl">Qty</div><div class="val">{{ per_kategori|sum(attribute='qty')|angka }}</div></div>
+    <div class="kpi"><div class="lbl">Transaksi</div><div class="val">{{ per_bulan|sum(attribute='transaksi')|angka }}</div></div>
+    <div class="kpi"><div class="lbl">Bulan dalam potongan</div><div class="val">{{ per_bulan|map(attribute='nama_bulan')|join(', ') }}</div></div>
+  </div>
+
+  <div class="grid g2">
+    <div>
+      <h2>Per kategori</h2>
+      <table>
+        <tr><th>Kategori</th><th class="n">Qty</th><th class="n">Nilai</th><th class="barcell"></th></tr>
+        {% for r in per_kategori %}
+        <tr><td>{{ r.kategori }}</td><td class="n">{{ r.qty|angka }}</td><td class="n">{{ r.nilai|rp }}</td>
+          <td class="barcell"><div class="bar" style="width:{{ (r.nilai / maks * 100)|round(1) }}%"></div></td></tr>
+        {% endfor %}
+      </table>
+    </div>
+    <div>
+      <h2>Per bulan</h2>
+      <table>
+        <tr><th>Bulan</th><th class="n">Transaksi</th><th class="n">Qty</th><th class="n">Nilai</th></tr>
+        {% for r in per_bulan %}
+        <tr><td>{{ r.nama_bulan }}</td><td class="n">{{ r.transaksi|angka }}</td><td class="n">{{ r.qty|angka }}</td><td class="n">{{ r.nilai|rp }}</td></tr>
+        {% endfor %}
+      </table>
+      <h2 style="margin-top:18px">Per wilayah</h2>
+      <table>
+        <tr><th>Wilayah</th><th class="n">Qty</th><th class="n">Nilai</th></tr>
+        {% for r in per_wilayah %}
+        <tr><td>{{ r.wilayah }}</td><td class="n">{{ r.qty|angka }}</td><td class="n">{{ r.nilai|rp }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+
+  <h2 style="margin-top:18px">10 SKU terlaris di potongan ini</h2>
+  <table>
+    <tr><th>SKU</th><th>Nama produk</th><th>Kategori</th><th class="n">Qty</th><th class="n">Nilai</th></tr>
+    {% for r in top_sku %}
+    <tr><td>{{ r.sku }}</td><td>{{ r.nama_produk }}</td><td>{{ r.kategori }}</td><td class="n">{{ r.qty|angka }}</td><td class="n">{{ r.nilai|rp }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+  <details class="sql"><summary>Lihat query SQL (per kategori)</summary><pre>{{ sql }}</pre></details>
+</div>
+{% endblock %}

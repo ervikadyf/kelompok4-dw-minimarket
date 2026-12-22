@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Galat{% endblock %}
+{% block content %}
+<div class="panel">
+  <h1>Terjadi masalah</h1>
+  <div class="flash error">{{ pesan }}</div>
+  <p><a class="btn sec" href="{{ url_for('beranda') }}">Kembali ke beranda</a></p>
+</div>
+{% endblock %}

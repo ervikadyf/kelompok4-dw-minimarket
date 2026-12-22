@@ -1,0 +1,43 @@
+# Kelompok 4 - Data Warehouse Penjualan Minimarket Jabodetabek
+#   dw-db : PostgreSQL khusus data warehouse
+#   app   : aplikasi web Flask (dashboard OLAP + tombol ETL)
+# Sumber data (file CSV) ada di folder ./data/source di host, di-mount ke container app.
+# Jadi sumber (file CSV) dan data warehouse (database) berada di tempat terpisah.
+services:
+  dw-db:
+    image: postgres:16-alpine
+    container_name: k4_dw_db
+    environment:
+      POSTGRES_DB: dw_minimarket
+      POSTGRES_USER: dw_user
+      POSTGRES_PASSWORD: dw_pass
+      TZ: Asia/Jakarta
+    ports:
+      - "5433:5432"
+    volumes:
+      - dw_data:/var/lib/postgresql/data
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dw_user -d dw_minimarket"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    container_name: k4_dw_app
+    environment:
+      DATABASE_URL: postgresql://dw_user:dw_pass@dw-db:5432/dw_minimarket
+      SOURCE_DIR: /data/source
+      SQL_DIR: /app/sql
+      TZ: Asia/Jakarta
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/data
+    depends_on:
+      dw-db:
+        condition: service_healthy
+
+volumes:
+  dw_data:

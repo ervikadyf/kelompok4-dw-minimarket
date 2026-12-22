@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Roll-up{% endblock %}
+{% block content %}
+<h1>Roll-up: SKU → Kategori → Semua</h1>
+
+<div class="tab">
+  <a href="{{ url_for('rollup', level='sku', kategori=kategori) }}" class="{{ 'aktif' if level == 'sku' }}">1. Tingkat SKU</a>
+  <a href="{{ url_for('rollup', level='kategori') }}" class="{{ 'aktif' if level == 'kategori' }}">2. Roll-up ke Kategori</a>
+  <a href="{{ url_for('rollup', level='semua') }}" class="{{ 'aktif' if level == 'semua' }}">3. Roll-up ke Semua</a>
+  <a href="{{ url_for('rollup', level='rollup', kategori=kategori) }}" class="{{ 'aktif' if level == 'rollup' }}">ROLLUP SQL (subtotal)</a>
+</div>
+
+<div class="panel">
+{% if level in ('sku', 'rollup') %}
+  <form class="filter" method="get">
+    <input type="hidden" name="level" value="{{ level }}">
+    <div><label>Kategori</label>
+      <select name="kategori" onchange="this.form.submit()">
+        <option value="">Semua kategori</option>
+        {% for k in daftar_kategori %}<option {{ 'selected' if k == kategori }}>{{ k }}</option>{% endfor %}
+      </select></div>
+    <div class="muted">{{ rows|length }} baris</div>
+  </form>
+{% endif %}
+
+{% if level == 'sku' %}
+  <div class="scroll"><table>
+    <tr><th>Kategori</th><th>SKU</th><th>Nama produk</th><th class="n">Qty</th><th class="n">Nilai</th><th class="barcell"></th></tr>
+    {% for r in rows %}
+    <tr><td>{{ r.kategori }}</td><td>{{ r.sku }}</td><td>{{ r.nama_produk }}</td>
+      <td class="n">{{ r.qty|angka }}</td><td class="n">{{ r.nilai|rp }}</td>
+      <td class="barcell"><div class="bar" style="width:{{ (r.nilai / maks * 100)|round(1) }}%"></div></td></tr>
+    {% endfor %}
+  </table></div>
+  <p style="margin:12px 0 0"><a class="btn sec kecil" href="{{ url_for('rollup', level='kategori') }}">⬆ Roll-up ke kategori</a></p>
+
+{% elif level == 'kategori' %}
+  <table>
+    <tr><th>Kategori</th><th class="n">Jumlah SKU</th><th class="n">Qty</th><th class="n">Nilai</th><th class="n">Pangsa</th><th class="barcell"></th></tr>
+    {% for r in rows %}
+    <tr><td><a class="drill" href="{{ url_for('rollup', level='sku', kategori=r.kategori) }}" title="Drill-down ke SKU">{{ r.kategori }}</a></td>
+      <td class="n">{{ r.jumlah_sku }}</td><td class="n">{{ r.qty|angka }}</td><td class="n">{{ r.nilai|rp }}</td>
+      <td class="n">{{ (r.nilai / total * 100)|persen }}</td>
+      <td class="barcell"><div class="bar" style="width:{{ (r.nilai / maks * 100)|round(1) }}%"></div></td></tr>
+    {% endfor %}
+    <tr class="total"><td>Total</td><td class="n">{{ rows|sum(attribute='jumlah_sku') }}</td>
+      <td class="n">{{ rows|sum(attribute='qty')|angka }}</td><td class="n">{{ total|rp }}</td><td class="n">100%</td><td></td></tr>
+  </table>
+  <p style="margin:12px 0 0">
+    <a class="btn sec kecil" href="{{ url_for('rollup', level='semua') }}">⬆ Roll-up ke semua produk</a>
+    <a class="btn sec kecil" href="{{ url_for('rollup', level='sku') }}">⬇ Drill-down ke SKU</a>
+    <span class="muted">Klik nama kategori untuk melihat SKU di dalamnya.</span></p>
+
+{% elif level == 'semua' %}
+  {% set r = rows[0] %}
+  <div class="grid g4">
+    <div class="kpi"><div class="lbl">{{ r.label }}</div><div class="val">{{ r.nilai|rp }}</div></div>
+    <div class="kpi"><div class="lbl">Qty</div><div class="val">{{ r.qty|angka }}</div></div>
+    <div class="kpi"><div class="lbl">Kategori</div><div class="val">{{ r.jumlah_kategori }}</div></div>
+    <div class="kpi"><div class="lbl">SKU terjual</div><div class="val">{{ r.jumlah_sku }}</div></div>
+  </div>
+  <p style="margin:12px 0 0"><a class="btn sec kecil" href="{{ url_for('rollup', level='kategori') }}">⬇ Drill-down ke kategori</a></p>
+
+{% else %}
+  <div class="scroll"><table>
+    <tr><th>Kategori</th><th>SKU</th><th>Nama produk</th><th class="n">Qty</th><th class="n">Nilai</th></tr>
+    {% for r in rows %}
+      {% if r.tingkat == 3 %}
+      <tr class="total"><td colspan="3">TOTAL SEMUA PRODUK</td><td class="n">{{ r.qty|angka }}</td><td class="n">{{ r.nilai|rp }}</td></tr>
+      {% elif r.tingkat == 1 %}
+      <tr class="sub"><td colspan="3">Subtotal {{ r.kategori }}</td><td class="n">{{ r.qty|angka }}</td><td class="n">{{ r.nilai|rp }}</td></tr>
+      {% else %}
+      <tr><td class="muted">{{ r.kategori }}</td><td>{{ r.sku }}</td><td>{{ r.nama_produk }}</td><td class="n">{{ r.qty|angka }}</td><td class="n">{{ r.nilai|rp }}</td></tr>
+      {% endif %}
+    {% endfor %}
+  </table></div>
+{% endif %}
+
+  <details class="sql"><summary>Lihat query SQL</summary><pre>{{ sql }}</pre></details>
+</div>
+{% endblock %}

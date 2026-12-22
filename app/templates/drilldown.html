@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Drill-down{% endblock %}
+{% block content %}
+<h1>Drill-down: Wilayah → Kota → Toko</h1>
+
+<div class="panel">
+  <div class="crumb">
+    {% if level == 'wilayah' %}<b>Semua wilayah</b>{% else %}<a href="{{ url_for('drilldown') }}">Semua wilayah</a>{% endif %}
+    {% if wilayah %}<span class="sep">›</span>
+      {% if level == 'kota' %}<b>{{ wilayah }}</b>{% else %}<a href="{{ url_for('drilldown', wilayah=wilayah) }}">{{ wilayah }}</a>{% endif %}
+    {% endif %}
+    {% if kota %}<span class="sep">›</span><b>{{ kota }}</b>{% endif %}
+    <span class="badge abu" style="margin-left:8px">tingkat: {{ level }}</span>
+  </div>
+
+  <table>
+    <tr><th>{{ level|capitalize }}</th>{% if level != 'toko' %}<th class="n">Jumlah toko</th>{% endif %}
+      <th class="n">Transaksi</th><th class="n">Qty</th><th class="n">Nilai</th><th class="n">Pangsa</th><th class="barcell"></th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>
+        {% if level == 'wilayah' %}<a class="drill" href="{{ url_for('drilldown', wilayah=r.label) }}">{{ r.label }} ▸</a>
+        {% elif level == 'kota' %}<a class="drill" href="{{ url_for('drilldown', wilayah=wilayah, kota=r.label) }}">{{ r.label }} ▸</a>
+        {% else %}{{ r.label }}{% endif %}
+      </td>
+      {% if level != 'toko' %}<td class="n">{{ r.jumlah_toko }}</td>{% endif %}
+      <td class="n">{{ r.transaksi|angka }}</td><td class="n">{{ r.qty|angka }}</td><td class="n">{{ r.nilai|rp }}</td>
+      <td class="n">{{ (r.nilai / total * 100)|persen }}</td>
+      <td class="barcell"><div class="bar" style="width:{{ (r.nilai / maks * 100)|round(1) }}%"></div></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="kosong">Belum ada data.</td></tr>
+    {% endfor %}
+    {% if rows %}
+    <tr class="total"><td>Total</td>{% if level != 'toko' %}<td class="n">{{ rows|sum(attribute='jumlah_toko') }}</td>{% endif %}
+      <td class="n">{{ rows|sum(attribute='transaksi')|angka }}</td><td class="n">{{ rows|sum(attribute='qty')|angka }}</td>
+      <td class="n">{{ total|rp }}</td><td class="n">100%</td><td></td></tr>
+    {% endif %}
+  </table>
+  <details class="sql"><summary>Lihat query SQL</summary><pre>{{ sql }}</pre></details>
+</div>
+
+{% if tren %}
+<div class="panel">
+  <h2>Tren bulanan: {{ kota or wilayah or 'semua wilayah' }}</h2>
+  <div class="kolom-chart">
+    {% for t in tren %}
+    <div class="k" title="{{ t.tahun }}-{{ '%02d'|format(t.bulan) }}: {{ t.nilai|rp }}">
+      <div class="v">{{ '%.0f'|format(t.nilai / 1000000) }} jt</div>
+      <div class="b {{ 'baru' if t.tahun > 2025 }}" style="height: {{ (t.nilai / maks_tren * 100)|round(1) }}%"></div>
+      <div class="t">{{ bulan[t.bulan] }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

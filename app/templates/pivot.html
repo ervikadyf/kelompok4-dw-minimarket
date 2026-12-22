@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Pivot{% endblock %}
+{% block content %}
+<h1>Pivot: Bulan × Kategori</h1>
+
+<div class="panel">
+  <form class="filter" method="get">
+    <div><label>Ukuran</label>
+      <select name="ukuran" onchange="this.form.submit()">
+        <option value="nilai" {{ 'selected' if ukuran == 'nilai' }}>Nilai (Rp)</option>
+        <option value="qty" {{ 'selected' if ukuran == 'qty' }}>Qty (unit)</option>
+      </select></div>
+    <div><label>Tahun</label>
+      <select name="tahun" onchange="this.form.submit()">
+        <option value="">Semua</option>
+        {% for t in tahun_list %}<option {{ 'selected' if t|string == tahun }}>{{ t }}</option>{% endfor %}
+      </select></div>
+    <input type="hidden" name="tukar" value="{{ '1' if tukar else '0' }}">
+    <div><a class="btn sec" href="{{ url_for('pivot', ukuran=ukuran, tahun=tahun, tukar='0' if tukar else '1') }}">⇄ Tukar sumbu
+      ({{ 'kategori × bulan' if tukar else 'bulan × kategori' }})</a></div>
+  </form>
+
+  {% if not rows %}
+    <div class="kosong">Belum ada data.</div>
+  {% else %}
+  <div class="scroll">
+  <table class="pivot">
+    <tr><th>{{ 'Kategori' if tukar else 'Bulan' }}</th>
+      {% for k in kolom_label %}<th>{{ k }}</th>{% endfor %}<th>Total</th></tr>
+    {% for r in rows %}
+    <tr><td><b>{{ r.baris }}</b></td>
+      {% for k in kolom_label %}
+        {% set v = r[k] or 0 %}
+        <td class="sel" style="background: color-mix(in srgb, #780087 {{ (v / maks * 100)|round(2) }}%, #ffe1f1); color: {{ '#ffffff' if v / maks > 0.55 else '#25132e' }}">
+          {{ (v / 1000)|angka if ukuran == 'nilai' else v|angka }}</td>
+      {% endfor %}
+      <td class="sel"><b>{{ (r.total / 1000)|angka if ukuran == 'nilai' else r.total|angka }}</b></td></tr>
+    {% endfor %}
+    <tr class="total"><td>Total</td>
+      {% for k in kolom_label %}<td class="sel">{{ (total_kolom[k] / 1000)|angka if ukuran == 'nilai' else total_kolom[k]|angka }}</td>{% endfor %}
+      <td class="sel">{{ (total_semua / 1000)|angka if ukuran == 'nilai' else total_semua|angka }}</td></tr>
+  </table>
+  </div>
+  <p class="muted" style="margin:8px 0 0">{{ 'Angka dalam ribu rupiah.' if ukuran == 'nilai' else 'Angka dalam unit.' }}</p>
+  {% endif %}
+  <details class="sql"><summary>Lihat query SQL (pivot dengan agregat FILTER)</summary><pre>{{ sql }}</pre></details>
+</div>
+{% endblock %}

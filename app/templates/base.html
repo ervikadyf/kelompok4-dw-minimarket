@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dashboard{% endblock %} · DW Minimarket Jabodetabek</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% set ep = request.endpoint %}
+
+<!-- ============ SIDEBAR ============ -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-logo"><i class="bi bi-shop"></i></div>
+    <div class="brand-teks">DW Minimarket<span>Jabodetabek</span></div>
+  </div>
+
+  <nav class="menu">
+    <div class="menu-label">Menu Utama</div>
+    <a href="{{ url_for('beranda') }}" class="{{ 'aktif' if ep == 'beranda' }}">
+      <i class="bi bi-house-door"></i> Dashboard &amp; ETL</a>
+
+    <div class="menu-label">Analisis OLAP</div>
+    <a href="{{ url_for('rollup') }}" class="{{ 'aktif' if ep == 'rollup' }}">
+      <i class="bi bi-layers"></i> Roll-up</a>
+    <a href="{{ url_for('drilldown') }}" class="{{ 'aktif' if ep == 'drilldown' }}">
+      <i class="bi bi-diagram-3"></i> Drill-down</a>
+    <a href="{{ url_for('slice_') }}" class="{{ 'aktif' if ep == 'slice_' }}">
+      <i class="bi bi-pie-chart"></i> Slice</a>
+    <a href="{{ url_for('pivot') }}" class="{{ 'aktif' if ep == 'pivot' }}">
+      <i class="bi bi-table"></i> Pivot</a>
+
+    <div class="menu-label">Data</div>
+    <a href="{{ url_for('etl_log') }}" class="{{ 'aktif' if ep == 'etl_log' }}">
+      <i class="bi bi-clock-history"></i> Log ETL</a>
+  </nav>
+
+  <div class="sidebar-foot">
+    <div class="avatar">K4</div>
+    <div class="info">
+      <b>Kelompok 4</b>
+      <span>fact_penjualan: {{ jumlah_fakta|angka if jumlah_fakta is not none else '?' }} baris</span>
+    </div>
+  </div>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+
+<!-- ============ KONTEN ============ -->
+<div class="halaman">
+  <header class="topbar">
+    <button class="burger" id="burger" aria-label="Menu"><i class="bi bi-list"></i></button>
+    <div class="topbar-judul">
+      <div class="t">{{ self.title() }}</div>
+      <div class="d" id="tanggal"></div>
+    </div>
+    <div class="status {{ 'mati' if jumlah_fakta is none }}">
+      <span class="dot"></span>{{ 'Sistem aktif' if jumlah_fakta is not none else 'Database terputus' }}
+    </div>
+  </header>
+
+  <main>
+    {% with pesan = get_flashed_messages(with_categories=true) %}
+      {% if pesan %}<div style="margin-bottom:16px">
+        {% for kat, msg in pesan %}<div class="flash {{ kat }}">{{ msg }}</div>{% endfor %}
+      </div>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+
+<script>
+  // Tanggal hari ini (format Indonesia) di topbar
+  document.getElementById('tanggal').textContent =
+    new Date().toLocaleDateString('id-ID', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  // Buka/tutup sidebar di layar kecil
+  const sb = document.getElementById('sidebar'), bd = document.getElementById('backdrop');
+  const toggle = () => { sb.classList.toggle('buka'); bd.classList.toggle('buka'); };
+  document.getElementById('burger').onclick = toggle;
+  bd.onclick = toggle;
+</script>
+</body>
+</html>
