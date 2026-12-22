@@ -1,0 +1,201 @@
+sku,nama_produk,kategori,harga
+SKU-0001,Air Mineral 330ml,Minuman,3500
+SKU-0002,Air Mineral 600ml,Minuman,6500
+SKU-0003,Air Mineral 1500ml,Minuman,10000
+SKU-0004,Teh Kemasan 250ml,Minuman,4500
+SKU-0005,Teh Kemasan 350ml,Minuman,8500
+SKU-0006,Teh Kemasan 500ml,Minuman,12500
+SKU-0007,Kopi Siap Minum 180ml,Minuman,7000
+SKU-0008,Kopi Siap Minum 240ml,Minuman,13500
+SKU-0009,Minuman Isotonik 350ml,Minuman,7500
+SKU-0010,Minuman Isotonik 500ml,Minuman,14000
+SKU-0011,Jus Buah 250ml,Minuman,9000
+SKU-0012,Jus Buah 1L,Minuman,17000
+SKU-0013,Minuman Soda 330ml,Minuman,8000
+SKU-0014,Minuman Soda 1L,Minuman,15000
+SKU-0015,Minuman Soda 1.5L,Minuman,22500
+SKU-0016,Kopi Sachet isi 5,Minuman,12000
+SKU-0017,Kopi Sachet isi 10,Minuman,23000
+SKU-0018,Teh Celup isi 25,Minuman,9500
+SKU-0019,Teh Celup isi 50,Minuman,18000
+SKU-0020,Sirup Rasa Buah 460ml,Minuman,18000
+SKU-0021,Sirup Rasa Buah 620ml,Minuman,34000
+SKU-0022,Minuman Energi 150ml,Minuman,6500
+SKU-0023,Air Kelapa 330ml,Minuman,9000
+SKU-0024,Air Kelapa 1L,Minuman,17000
+SKU-0025,Teh Hijau Botol 450ml,Minuman,6500
+SKU-0026,Keripik Kentang 35g,Makanan Ringan,9000
+SKU-0027,Keripik Kentang 68g,Makanan Ringan,17000
+SKU-0028,Keripik Kentang 120g,Makanan Ringan,25000
+SKU-0029,Keripik Singkong 60g,Makanan Ringan,8000
+SKU-0030,Keripik Singkong 140g,Makanan Ringan,15000
+SKU-0031,Biskuit Kelapa 100g,Makanan Ringan,7500
+SKU-0032,Biskuit Kelapa 250g,Makanan Ringan,14000
+SKU-0033,Wafer Cokelat 21g,Makanan Ringan,6000
+SKU-0034,Wafer Cokelat 110g,Makanan Ringan,11500
+SKU-0035,Kacang Atom 100g,Makanan Ringan,9500
+SKU-0036,Kacang Atom 250g,Makanan Ringan,18000
+SKU-0037,Cokelat Batang 30g,Makanan Ringan,11000
+SKU-0038,Cokelat Batang 62g,Makanan Ringan,21000
+SKU-0039,Cokelat Batang 100g,Makanan Ringan,31000
+SKU-0040,Permen Mint pak,Makanan Ringan,4000
+SKU-0041,Permen Mint toples,Makanan Ringan,7500
+SKU-0042,Biskuit Krim 126g,Makanan Ringan,8500
+SKU-0043,Biskuit Krim 300g,Makanan Ringan,16000
+SKU-0044,Kerupuk Udang 80g,Makanan Ringan,10000
+SKU-0045,Kerupuk Udang 200g,Makanan Ringan,19000
+SKU-0046,Popcorn Karamel 70g,Makanan Ringan,12000
+SKU-0047,Popcorn Karamel 150g,Makanan Ringan,23000
+SKU-0048,Kue Kering Nastar 250g,Makanan Ringan,35000
+SKU-0049,Stik Keju 80g,Makanan Ringan,10500
+SKU-0050,Stik Keju 180g,Makanan Ringan,20000
+SKU-0051,Mi Instan Goreng satuan,Mi & Bahan Pokok,3000
+SKU-0052,Mi Instan Goreng isi 5,Mi & Bahan Pokok,6000
+SKU-0053,Mi Instan Kuah Ayam satuan,Mi & Bahan Pokok,3000
+SKU-0054,Mi Instan Kuah Ayam isi 5,Mi & Bahan Pokok,5500
+SKU-0055,Mi Instan Kuah Soto satuan,Mi & Bahan Pokok,3000
+SKU-0056,Mi Instan Kuah Soto isi 5,Mi & Bahan Pokok,5500
+SKU-0057,Beras Premium 2kg,Mi & Bahan Pokok,32000
+SKU-0058,Beras Premium 5kg,Mi & Bahan Pokok,61000
+SKU-0059,Minyak Goreng 1L,Mi & Bahan Pokok,19000
+SKU-0060,Minyak Goreng 2L,Mi & Bahan Pokok,36000
+SKU-0061,Gula Pasir 500g,Mi & Bahan Pokok,9000
+SKU-0062,Gula Pasir 1kg,Mi & Bahan Pokok,17000
+SKU-0063,Tepung Terigu 500g,Mi & Bahan Pokok,7500
+SKU-0064,Tepung Terigu 1kg,Mi & Bahan Pokok,14000
+SKU-0065,Telur Ayam isi 6,Mi & Bahan Pokok,17000
+SKU-0066,Telur Ayam isi 10,Mi & Bahan Pokok,32500
+SKU-0067,Bihun Jagung 175g,Mi & Bahan Pokok,6000
+SKU-0068,Bihun Jagung 350g,Mi & Bahan Pokok,11500
+SKU-0069,Sarden Kaleng 155g,Mi & Bahan Pokok,11000
+SKU-0070,Sarden Kaleng 425g,Mi & Bahan Pokok,21000
+SKU-0071,Kornet Sapi 198g,Mi & Bahan Pokok,26000
+SKU-0072,Mi Telur Kering 200g,Mi & Bahan Pokok,8000
+SKU-0073,Kacang Hijau 500g,Mi & Bahan Pokok,14000
+SKU-0074,Kacang Hijau 1kg,Mi & Bahan Pokok,26500
+SKU-0075,Oatmeal 200g,Mi & Bahan Pokok,16000
+SKU-0076,Susu UHT Cokelat 125ml,Susu & Olahan,6000
+SKU-0077,Susu UHT Cokelat 200ml,Susu & Olahan,11500
+SKU-0078,Susu UHT Cokelat 1L,Susu & Olahan,17000
+SKU-0079,Susu UHT Plain 200ml,Susu & Olahan,6000
+SKU-0080,Susu UHT Plain 1L,Susu & Olahan,11500
+SKU-0081,Susu Kental Manis sachet,Susu & Olahan,12000
+SKU-0082,Susu Kental Manis 370g,Susu & Olahan,23000
+SKU-0083,Yogurt Minum 70ml,Susu & Olahan,7000
+SKU-0084,Yogurt Minum 250ml,Susu & Olahan,13500
+SKU-0085,Susu Bubuk Dewasa 400g,Susu & Olahan,55000
+SKU-0086,Susu Bubuk Dewasa 800g,Susu & Olahan,104500
+SKU-0087,Keju Cheddar 165g,Susu & Olahan,22000
+SKU-0088,Keju Cheddar 250g,Susu & Olahan,42000
+SKU-0089,Mentega 200g,Susu & Olahan,15000
+SKU-0090,Es Krim Cup vanila,Susu & Olahan,9000
+SKU-0091,Es Krim Cup cokelat,Susu & Olahan,17000
+SKU-0092,Es Krim Cup stroberi,Susu & Olahan,25000
+SKU-0093,Susu Kedelai 250ml,Susu & Olahan,7000
+SKU-0094,Susu Kedelai 1L,Susu & Olahan,13500
+SKU-0095,Susu Fermentasi 5 x 65ml,Susu & Olahan,13000
+SKU-0096,Margarin 200g,Susu & Olahan,8500
+SKU-0097,Krimer Kental 500g,Susu & Olahan,14000
+SKU-0098,Susu Cokelat Kotak isi 6,Susu & Olahan,24000
+SKU-0099,Susu Cokelat Kotak isi 12,Susu & Olahan,45500
+SKU-0100,Puding Susu cup,Susu & Olahan,6000
+SKU-0101,Sabun Cuci Piring 400ml,Kebutuhan Rumah,9500
+SKU-0102,Sabun Cuci Piring 800ml,Kebutuhan Rumah,18000
+SKU-0103,Deterjen Bubuk 800g,Kebutuhan Rumah,22000
+SKU-0104,Deterjen Bubuk 1.8kg,Kebutuhan Rumah,42000
+SKU-0105,Pelembut Pakaian 800ml,Kebutuhan Rumah,18000
+SKU-0106,Pelembut Pakaian 1.6L,Kebutuhan Rumah,34000
+SKU-0107,Pembersih Lantai 800ml,Kebutuhan Rumah,15000
+SKU-0108,Pembersih Lantai 1.6L,Kebutuhan Rumah,28500
+SKU-0109,Tisu Wajah 200 lembar,Kebutuhan Rumah,14000
+SKU-0110,Tisu Wajah 250 lembar,Kebutuhan Rumah,26500
+SKU-0111,Tisu Gulung isi 4,Kebutuhan Rumah,16000
+SKU-0112,Tisu Gulung isi 10,Kebutuhan Rumah,30500
+SKU-0113,Kantong Sampah isi 10,Kebutuhan Rumah,12000
+SKU-0114,Kantong Sampah isi 30,Kebutuhan Rumah,23000
+SKU-0115,Obat Nyamuk Bakar isi 10,Kebutuhan Rumah,7000
+SKU-0116,Pengharum Ruangan gel,Kebutuhan Rumah,17000
+SKU-0117,Pengharum Ruangan semprot,Kebutuhan Rumah,32500
+SKU-0118,Baterai AA isi 2,Kebutuhan Rumah,16000
+SKU-0119,Baterai AA isi 4,Kebutuhan Rumah,30500
+SKU-0120,Korek Api Gas satuan,Kebutuhan Rumah,4000
+SKU-0121,Spons Cuci isi 3,Kebutuhan Rumah,8000
+SKU-0122,Pemutih Pakaian 500ml,Kebutuhan Rumah,9000
+SKU-0123,Pemutih Pakaian 1L,Kebutuhan Rumah,17000
+SKU-0124,Sapu Lidi satuan,Kebutuhan Rumah,15000
+SKU-0125,Lilin isi 6,Kebutuhan Rumah,8000
+SKU-0126,Sabun Mandi Batang 85g,Perawatan Diri,4500
+SKU-0127,Sabun Mandi Batang isi 4,Perawatan Diri,8500
+SKU-0128,Sabun Mandi Cair 250ml,Perawatan Diri,21000
+SKU-0129,Sabun Mandi Cair 450ml,Perawatan Diri,40000
+SKU-0130,Sampo sachet,Perawatan Diri,18000
+SKU-0131,Sampo 170ml,Perawatan Diri,34000
+SKU-0132,Sampo 340ml,Perawatan Diri,50500
+SKU-0133,Pasta Gigi 75g,Perawatan Diri,11000
+SKU-0134,Pasta Gigi 190g,Perawatan Diri,21000
+SKU-0135,Sikat Gigi lembut,Perawatan Diri,9000
+SKU-0136,Sikat Gigi sedang,Perawatan Diri,17000
+SKU-0137,Deodoran roll on,Perawatan Diri,19000
+SKU-0138,Deodoran semprot,Perawatan Diri,36000
+SKU-0139,Pembalut isi 8,Perawatan Diri,13000
+SKU-0140,Pembalut isi 16,Perawatan Diri,24500
+SKU-0141,Popok Bayi M isi 20,Perawatan Diri,62000
+SKU-0142,Popok Bayi L isi 18,Perawatan Diri,118000
+SKU-0143,Losion Tubuh 100ml,Perawatan Diri,22000
+SKU-0144,Losion Tubuh 200ml,Perawatan Diri,42000
+SKU-0145,Pisau Cukur isi 2,Perawatan Diri,12000
+SKU-0146,Kapas Wajah 50g,Perawatan Diri,9000
+SKU-0147,Minyak Kayu Putih 30ml,Perawatan Diri,14000
+SKU-0148,Minyak Kayu Putih 60ml,Perawatan Diri,26500
+SKU-0149,Bedak Bayi 100g,Perawatan Diri,10000
+SKU-0150,Bedak Bayi 200g,Perawatan Diri,19000
+SKU-0151,Roti Tawar kupas,Roti & Kue,16000
+SKU-0152,Roti Tawar gandum,Roti & Kue,30500
+SKU-0153,Roti Isi Cokelat satuan,Roti & Kue,6000
+SKU-0154,Roti Isi Keju satuan,Roti & Kue,6500
+SKU-0155,Roti Sobek cokelat,Roti & Kue,15000
+SKU-0156,Roti Sobek srikaya,Roti & Kue,28500
+SKU-0157,Bolu Gulung pandan,Roti & Kue,22000
+SKU-0158,Bolu Gulung cokelat,Roti & Kue,42000
+SKU-0159,Donat Kemasan isi 2,Roti & Kue,9000
+SKU-0160,Donat Kemasan isi 6,Roti & Kue,17000
+SKU-0161,Kue Lapis Legit potong,Roti & Kue,28000
+SKU-0162,Pai Susu isi 6,Roti & Kue,24000
+SKU-0163,Croissant Mentega satuan,Roti & Kue,12000
+SKU-0164,Roti Kering Bawang 200g,Roti & Kue,14000
+SKU-0165,Brownies Panggang potong,Roti & Kue,18000
+SKU-0166,Brownies Panggang loyang,Roti & Kue,34000
+SKU-0167,Roti Pisang satuan,Roti & Kue,6000
+SKU-0168,Roti Kopi satuan,Roti & Kue,6000
+SKU-0169,Bakpia isi 10,Roti & Kue,25000
+SKU-0170,Bakpia isi 20,Roti & Kue,47500
+SKU-0171,Kue Bolu Kukus isi 4,Roti & Kue,12000
+SKU-0172,Roti Gandum Kismis satuan,Roti & Kue,8000
+SKU-0173,Muffin Cokelat satuan,Roti & Kue,9000
+SKU-0174,Muffin Cokelat isi 3,Roti & Kue,17000
+SKU-0175,Kue Semprit 250g,Roti & Kue,30000
+SKU-0176,Kecap Manis sachet,Bumbu Dapur,12000
+SKU-0177,Kecap Manis 275ml,Bumbu Dapur,23000
+SKU-0178,Kecap Manis 550ml,Bumbu Dapur,33500
+SKU-0179,Saus Sambal 135ml,Bumbu Dapur,9500
+SKU-0180,Saus Sambal 340ml,Bumbu Dapur,18000
+SKU-0181,Saus Tomat 135ml,Bumbu Dapur,8500
+SKU-0182,Saus Tomat 340ml,Bumbu Dapur,16000
+SKU-0183,Garam Beryodium 250g,Bumbu Dapur,4000
+SKU-0184,Garam Beryodium 500g,Bumbu Dapur,7500
+SKU-0185,Penyedap Rasa sachet,Bumbu Dapur,5000
+SKU-0186,Penyedap Rasa 100g,Bumbu Dapur,9500
+SKU-0187,Bumbu Nasi Goreng sachet,Bumbu Dapur,3500
+SKU-0188,Bumbu Rendang sachet,Bumbu Dapur,6500
+SKU-0189,Santan Kemasan 65ml,Bumbu Dapur,5500
+SKU-0190,Santan Kemasan 200ml,Bumbu Dapur,10500
+SKU-0191,Merica Bubuk sachet,Bumbu Dapur,4500
+SKU-0192,Merica Bubuk 50g,Bumbu Dapur,8500
+SKU-0193,Kaldu Blok Ayam isi 6,Bumbu Dapur,7500
+SKU-0194,Bawang Goreng 100g,Bumbu Dapur,15000
+SKU-0195,Bumbu Opor sachet,Bumbu Dapur,6500
+SKU-0196,Terasi Udang sachet,Bumbu Dapur,3000
+SKU-0197,Cuka Masak 150ml,Bumbu Dapur,5000
+SKU-0198,Saus Tiram 133ml,Bumbu Dapur,11000
+SKU-0199,Saus Tiram 260ml,Bumbu Dapur,21000
+SKU-0200,Kecap Asin 135ml,Bumbu Dapur,8000
